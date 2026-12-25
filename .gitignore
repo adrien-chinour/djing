@@ -5,8 +5,6 @@ __pycache__/
 *.pyc
 analysis/*.json
 analysis/transitions.jsonl
-visuals/node_modules/
-visuals/reports.jsonl
 
-# Visuels privés : présents dans visuals/, servis à la TV, jamais publiés (une ligne par fichier)
-visuals/public/scenes/pickaxe.html
+# Removed from the repository; local leftovers (private visuals included) must never be published
+visuals/

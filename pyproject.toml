@@ -1,7 +1,7 @@
 [project]
 name = "djing"
 version = "0.1.0"
-description = "Virtual MIDI bridge between an agent and Mixxx (deck B), with state feedback"
+description = "DJ agent: analyses a library, picks tracks and improvises transitions by driving Mixxx over MIDI"
 requires-python = ">=3.12,<3.13"
 license = "GPL-2.0-or-later"
 dependencies = [

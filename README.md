@@ -1,7 +1,21 @@
 # djing
 
-Mixer avec la platine **Hercules DJControl Inpulse 300 MK2** sur un PC Ubuntu, avec **Mixxx**. Ce dépôt
-contient la configuration et les scripts qui rendent l'installation reproductible.
+Un **agent DJ** : il analyse une bibliothèque de morceaux, choisit le suivant, improvise la transition et pilote
+**Mixxx** par MIDI. Le dépôt contient l'agent (`agent/`), les mappings et la configuration de Mixxx (`mixxx/`) et les
+scripts d'installation sous Ubuntu, avec la platine **Hercules DJControl Inpulse 300 MK2**.
+
+État : l'agent exécute **une transition à la fois** (`make mix`) ; il n'enchaîne pas encore un set.
+
+| Étape | Commande | Section |
+|---|---|---|
+| Installer Mixxx et sa configuration | `make setup`, puis `make apply` ou `make apply-pc` | Installation |
+| Analyser les morceaux | `make analyze` | Analyse des morceaux |
+| Démarrer le démon MIDI, puis Mixxx | `make daemon` | Agent MIDI |
+| Jouer une transition | `make mix` | Transitions improvisées |
+| La noter | `make rate N=4 C="..."` | Transitions improvisées |
+
+Les visuels pilotés par le son et le logiciel de mix dans le navigateur ont été retirés le 2026-12-25 ; leur code
+reste dans l'historique, au commit `3d55bb1`.
 
 ## Pourquoi Mixxx
 
@@ -200,25 +214,6 @@ avec la vitesse de lecture, convertie en mesures grâce à la grille de l'analys
 la mesure cible pour que le quantize de Mixxx tombe sur le temps. Le chargement d'un morceau passe par la
 table visible (contrôles `[Playlist]`, insensibles au focus clavier), tri par titre, et vérification par la
 durée, le BPM et la tonalité renvoyés, avec correction du décalage.
-
-## Visuels (`visuals/`)
-
-Fond animé plein écran piloté par le son : en local pour la TV Ambilight (capture PipeWire du mix Mixxx, favori
-`http://<ip>:8765/`, téléphone sur `/control.html`), ou en ligne sur `https://v.chinour.fr` où n'importe qui partage le son
-de son ordinateur et obtient un lien d'écran et un lien de contrôle signé. Tout est documenté dans
-[`visuals/README.md`](visuals/README.md) : arborescence, modes, analyse du son, routes, scènes, déploiement Coolify.
-
-```sh
-make visuals                 # serveur local (Ctrl-C pour arrêter)
-make visual V=terrain       # bascule la TV depuis le terminal
-```
-
-## Logiciel web (`web/`, POC)
-
-Preuve de concept d'un logiciel de mix dans Chrome, sans Mixxx : Web MIDI pour la platine, Web Audio pour le
-son, MAIN sur les canaux 1-2 et casque sur 3-4 (Chrome sous Linux ne sort qu'en stéréo : `make web-split` découpe la
-carte en deux sorties). `make web-split`, `make web`, puis <http://localhost:8800>. Sans platine : `make web-test`
-(platine simulée, test de bout en bout). Détails et limites : `web/README.md`.
 
 ## Utilisation
 
